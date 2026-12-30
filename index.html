@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Solicitud de permisos y feriados</title>
+<meta name="claude:search" content="Formulario web para solicitar vacaciones y permisos laborales (FOR-AYF-004). La persona completa sus datos, elige fechas y tipo de permiso, firma con el dedo y descarga el formulario en PDF. Diseño para teléfono, con vista previa del documento.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3a4d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vacaciones">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10202b);--ink:light-dark(#17262f,#eaf1f5);--soft:light-dark(#4d606c,#a9bcc8);--line:light-dark(#8497a3,#5b7383);--field:light-dark(#fff,#182d3a);--acc:light-dark(#c74300,#ff8a4c);--blue:light-dark(#0f6a96,#76c6ee);--err:light-dark(#b3141d,#ff9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:20px;line-height:1.2;color:var(--acc);margin-bottom:14px}
+.hint{font-size:14px;color:var(--soft)}[hidden]{display:none!important}
+button{font:600 16px/1.2 inherit;font-family:inherit;min-height:46px;padding:10px 18px;border-radius:8px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+button.main{background:#c74300;border-color:#c74300;color:#fff}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#1f3a4d;color:#fff}
+header div{max-width:1120px;margin:auto;padding:14px 16px;display:flex;gap:14px;align-items:center}
+header img{width:92px;height:auto;background:#fff;border-radius:6px;padding:3px;flex:none}
+h1{font-size:clamp(20px,5.4vw,30px);line-height:1.1}
+header p{font-size:14px;color:#c9dbe6;margin-top:4px}
+</style>
+<header><div><img src="logo.png" alt="Serving Consultores Ltda."><div style="display:block;padding:0;margin:0"><h1>Solicitud de permisos y feriados</h1><p>Completa, firma y descarga el PDF</p></div></div></header>
+<style>
+main{max-width:1120px;margin:auto;padding:24px 16px 32px;display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:start}#prev{position:sticky;top:16px}}
+form{display:grid;gap:34px}section{display:block}
+.g{display:grid;gap:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:400px){.two{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;font-weight:600;font-size:15px}
+input:not([type=checkbox]){display:block;width:100%;height:48px;margin-top:5px;padding:0 12px;font:16px system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:8px;-webkit-appearance:none;appearance:none;text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+input[aria-invalid=true]{border-color:var(--err)}
+.e{font-size:14px;color:var(--err);font-weight:500;min-height:0}
+.tipo{border-top:1px solid var(--line);padding:4px 0 6px}.tipo:last-of-type{border-bottom:1px solid var(--line)}
+.ck{display:flex;gap:12px;align-items:center;min-height:46px;font-weight:600;cursor:pointer}
+.ck input{width:24px;height:24px;accent-color:#c74300;flex:none;margin:0}
+.det{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:0 0 12px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;padding-top:12px}.tot b{font-size:28px;color:var(--acc);font-variant-numeric:tabular-nums}
+</style>
+<main><form id="form" novalidate autocomplete="on">
+<section><h2>1. Tus datos</h2><div class="g">
+<label class="f">Nombre completo<input id="nombre" name="name" autocomplete="name" maxlength="80"><span class="e" id="e-nombre"></span></label>
+<div class="g two"><label class="f">RUT<input id="rut" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="12.345.678-5"><span class="e" id="e-rut"></span></label>
+<label class="f">Fecha de solicitud<input id="fsol" type="date"><span class="e" id="e-fsol"></span></label></div>
+</div></section>
+<section><h2>2. Días que solicitas</h2><div class="g two">
+<label class="f">Primer día no trabajado<input id="fini" type="date"><span class="e" id="e-fini"></span></label>
+<label class="f">Último día no trabajado<input id="ffin" type="date"><span class="e" id="e-ffin"></span></label></div>
+<p id="sug" class="hint" style="margin:12px 0 18px" aria-live="polite">Elige ambas fechas y calculo los días hábiles.</p>
+<div id="tipos"></div>
+<div class="tot"><span>Total días solicitados</span><b id="total">0,0</b></div><p class="e" id="e-total"></p>
+</section>
+<style>
+#padw{position:relative;border:1.5px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+#pad{display:block;width:100%;height:190px;touch-action:none;cursor:crosshair}
+#padw::after{content:"";position:absolute;left:8%;right:8%;bottom:38px;border-bottom:1.5px solid #9fb0ba;pointer-events:none}
+#padw span{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:14px;color:#4d606c;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.ck small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+</style>
+<section><h2>3. Tu firma</h2>
+<div id="padw"><canvas id="pad" role="img" aria-label="Recuadro para firmar con el dedo o el mouse"></canvas><span>Firma aquí con el dedo</span></div>
+<div class="row" style="margin-top:10px"><button type="button" id="undo">Deshacer trazo</button><button type="button" id="clear">Borrar firma</button></div>
+<label class="ck" style="margin-top:12px"><input type="checkbox" id="rec"><span>Recordar mis datos y firma<small>Solo quedan en este teléfono. No lo uses en un equipo compartido.</small></span></label>
+<p class="hint" style="margin-top:8px">Jefatura y RRHH firman después, sobre el PDF descargado.</p>
+</section></form>
+<style>
+#hoja{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+#msg{overflow-wrap:anywhere;margin:14px 0;font-weight:500}#msg.bad{color:var(--err)}
+#acts button{flex:1 1 150px}
+</style>
+<section id="prev"><h2>Así quedará tu PDF</h2>
+<canvas id="hoja" width="1275" height="1650" role="img" aria-label="Vista previa del formulario completado"></canvas>
+<p id="msg" role="status" aria-live="polite"></p>
+<div class="row" id="acts"><button type="button" class="main" id="dl">Descargar PDF</button><button type="button" id="share" hidden>Compartir</button><button type="button" id="igual" hidden>Descargar igual</button><button type="button" id="nuevo">Nueva solicitud</button></div>
+<p class="hint" style="margin-top:14px">El PDF se genera en tu dispositivo. Tus datos y tu firma no se envían a ningún servidor.</p>
+</section></main>
+<script src="pdf-lib.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), W=612, H=792, KEY='solicitud-permisos-v1';
+// Tipos de permiso: y = línea base en el PDF original (puntos)
+const T=[['legal','Feriado legal',492.5],['sin','Permiso sin goce de remuneración',475.7],['con','Permiso con goce de remuneración',458.5],['otro','Otro',441.6]];
+const SIG={x:48,y:308,w:156,h:50}; // recuadro "Firma Trabajador"
+const hoy=()=>{const d=new Date();return iso(d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fecha=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d,12)};
+const dma=s=>s?s.split('-').reverse().join('/'):'';
+const num=s=>{const n=parseFloat(String(s).replace(',','.'));return n>0?n:0};
+const uno=n=>n.toFixed(1).replace('.',',');
+const nuevoS=()=>({nombre:'',rut:'',fsol:hoy(),fini:'',ffin:'',t:{legal:{on:true,d:'',j:''},sin:{on:false,d:'',j:''},con:{on:false,d:'',j:''},otro:{on:false,d:'',j:''}},manual:false,trazos:[],rec:false});
+let S=nuevoS(), revisado=false;
+
+$('tipos').innerHTML=T.map(([k,n])=>`<div class="tipo"><label class="ck"><input type="checkbox" id="on-${k}">${n}</label><div class="det" id="det-${k}" hidden><label class="f">Días<input id="d-${k}" inputmode="decimal" maxlength="5" placeholder="0"></label><label class="f">Justificación<input id="j-${k}" maxlength="90" placeholder="Opcional"></label></div></div>`).join('');
+
+// --- Feriados nacionales de Chile (reglas de traslado incluidas) ---
+const cache={};
+function feriados(y){
+  if(cache[y])return cache[y];
+  const s=new Set(),D=(m,d)=>new Date(y,m-1,d,12),add=d=>s.add(iso(d)),mas=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+  [[1,1],[5,1],[5,21],[7,16],[8,15],[9,18],[9,19],[11,1],[12,8],[12,25]].forEach(a=>add(D(...a)));
+  if(D(1,2).getDay()==1)add(D(1,2));
+  const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-(((b-((b+8)/25|0)+1)/3)|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,p=h+l-7*m+114;
+  const pascua=D(p/31|0,p%31+1);add(mas(pascua,-2));add(mas(pascua,-1));
+  add(D(6,y%4==0?20:21)); // solsticio de invierno
+  for(const x of[D(6,29),D(10,12)]){const w=x.getDay();add(w>=2&&w<=4?mas(x,1-w):w==5?mas(x,3):x)}
+  if([1,5].includes(D(9,17).getDay()))add(D(9,17));
+  if(D(9,20).getDay()==5)add(D(9,20));
+  const r=D(10,31),w=r.getDay();add(w==2?mas(r,-4):w==3?mas(r,2):r);
+  return cache[y]=s;
+}
+function habiles(a,b){
+  let n=0,c=0;const f=[];
+  for(let d=fecha(a),e=fecha(b);d<=e&&c<400;d.setDate(d.getDate()+1)){c++;const w=d.getDay();if(w==0||w==6)continue;if(feriados(d.getFullYear()).has(iso(d)))f.push(dma(iso(d)).slice(0,5));else n++}
+  return{n,c,f};
+}
+window.feriados=feriados;window.habiles=habiles;
+
+const limpiaRut=s=>s.toUpperCase().replace(/[^0-9K]/g,'').replace(/K(?=.)/g,'').slice(0,9);
+const fmtRut=s=>{s=limpiaRut(s);return s.length<2?s:s.slice(0,-1).replace(/\B(?=(\d{3})+$)/g,'.')+'-'+s.slice(-1)};
+function rutOk(s){s=limpiaRut(s);if(s.length<8)return false;let t=0,m=2;for(let i=s.length-2;i>=0;i--){t+=s[i]*m;m=m==7?2:m+1}const r=11-t%11;return s.slice(-1)==(r==11?'0':r==10?'K':String(r))}
+const total=()=>T.reduce((a,[k])=>a+(S.t[k].on?num(S.t[k].d):0),0);
+
+function faltas(){
+  const e={};
+  if(!S.nombre.trim())e.nombre='Escribe tu nombre.';
+  if(!S.rut)e.rut='Escribe tu RUT.';else if(!rutOk(S.rut))e.rut='El dígito verificador no coincide.';
+  if(!S.fsol)e.fsol='Elige la fecha.';
+  if(!S.fini)e.fini='Elige la fecha.';
+  if(!S.ffin)e.ffin='Elige la fecha.';else if(S.fini&&S.ffin<S.fini)e.ffin='Debe ser igual o posterior al primer día.';
+  const t=total();
+  if(!t)e.total='Indica cuántos días solicitas.';
+  else if(S.fini&&S.ffin>=S.fini&&t>habiles(S.fini,S.ffin).c)e.total='El total supera los días del período elegido.';
+  if(!S.trazos.length)e.firma='Falta tu firma.';
+  return e;
+}
+function pintaErrores(){
+  const e=faltas();
+  for(const k of['nombre','rut','fsol','fini','ffin','total']){
+    const ver=e[k]&&(revisado||(k=='rut'&&limpiaRut(S.rut).length>=8&&document.activeElement!=$('rut'))||(k=='ffin'&&S.ffin)||(k=='total'&&total()));
+    $('e-'+k).textContent=ver?e[k]:'';if($(k)&&k!='total')$(k).setAttribute('aria-invalid',!!ver);
+  }
+  return e;
+}
+function sugerencia(){
+  const p=$('sug');
+  if(!S.fini||!S.ffin||S.ffin<S.fini){p.textContent='Elige ambas fechas y calculo los días hábiles.';if(!S.manual)S.t.legal.d='';return}
+  const h=habiles(S.fini,S.ffin);
+  if(!S.manual)S.t.legal.d=h.n?String(h.n):'';
+  p.textContent=`${h.n} ${h.n==1?'día hábil':'días hábiles'} de lunes a viernes`+(h.f.length?`, sin contar feriados (${h.f.join(', ')})`:'')+'. Si trabajas por turnos, ajusta los días a mano.';
+}
+
+// --- Contenido que va sobre el formulario: lo usan la vista previa y el PDF ---
+function textos(){
+  const r=[{s:S.nombre.trim(),x:165,y:656.5,z:11,w:388},{s:S.rut,x:165,y:633.5,z:12,w:130},{s:dma(S.fsol),x:412,y:633,z:12,w:94},{s:dma(S.fini),x:167,y:562,z:12,w:76},{s:dma(S.ffin),x:413,y:562,z:12,w:88}];
+  for(const[k,,y]of T){const t=S.t[k];if(!t.on)continue;if(num(t.d))r.push({s:uno(num(t.d)),x:521.5,y,z:11,w:80,c:1});r.push({s:t.j.trim(),x:205,y,z:10,w:269})}
+  r.push({s:uno(total()),x:521.5,y:424.7,z:11,w:80,c:1,o:1});
+  return r.map(t=>({...t,s:t.s.normalize('NFC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/[^\x20-\x7e\xa1-\xff]/g,'')})).filter(t=>t.s);
+}
+// ajusta la firma al recuadro; devuelve trazos en puntos PDF
+function firma(){
+  const p=S.trazos.flat();if(!p.length)return[];
+  const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
+  const k=Math.min(SIG.w/(w||1),SIG.h/(h||1),.5),ox=SIG.x+(SIG.w-w*k)/2,oy=SIG.y+(SIG.h-h*k)/2;
+  return S.trazos.map(t=>t.map(q=>[ox+(q[0]-x0)*k,oy+(h-(q[1]-y0))*k]));
+}
+const curva=t=>{ // trazo suavizado: [inicio, [control, fin]...]
+  if(t.length<3)return{a:t[0],q:[[t[0],t[1]||[t[0][0]+.3,t[0][1]]]]};
+  const q=[];for(let i=1;i<t.length-1;i++)q.push([t[i],i==t.length-2?t[i+1]:[(t[i][0]+t[i+1][0])/2,(t[i][1]+t[i+1][1])/2]]);return{a:t[0],q}};
+
+const img=new Image();img.onload=()=>pinta();img.src='fondo.png';
+let raf=0;const pinta=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(hoja)};
+function hoja(){
+  const cv=$('hoja'),g=cv.getContext('2d'),k=cv.width/W;g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);if(img.complete&&img.naturalWidth)g.drawImage(img,0,0,cv.width,cv.height);
+  for(const t of textos()){let z=t.z;g.fillStyle=t.o?'#ff7002':'#000';const f=()=>g.font=z*k+'px Helvetica,Arial,sans-serif';f();while(z>5&&g.measureText(t.s).width>t.w*k){z-=.25;f()}g.textAlign=t.c?'center':'left';g.fillText(t.s,t.x*k,(H-t.y)*k)}
+  g.strokeStyle='#0b1f6b';g.lineWidth=1.3*k;g.lineCap=g.lineJoin='round';
+  for(const t of firma()){const c=curva(t),P=q=>[q[0]*k,(H-q[1])*k];g.beginPath();g.moveTo(...P(c.a));for(const[a,b]of c.q)g.quadraticCurveTo(...P(a),...P(b));g.stroke()}
+}
+
+// --- PDF: el PNG del formulario se incrusta sin recomprimir (sin pérdida) ---
+let fondoP;const cargaFondo=()=>fondoP??=fetch('fondo.png').then(r=>{if(!r.ok)throw Error('fondo');return r.arrayBuffer()}).then(b=>{
+  const u=new Uint8Array(b),v=new DataView(b),id=[];let i=8,o={};
+  while(i<u.length){const n=v.getUint32(i),t=String.fromCharCode(...u.subarray(i+4,i+8)),d=u.subarray(i+8,i+8+n);
+    if(t=='IHDR')o={w:v.getUint32(i+8),h:v.getUint32(i+12),b:d[8]};if(t=='PLTE')o.p=d;if(t=='IDAT')id.push(d);i+=12+n}
+  o.d=new Uint8Array(id.reduce((a,d)=>a+d.length,0));let q=0;for(const d of id){o.d.set(d,q);q+=d.length}return o}).catch(e=>{fondoP=null;throw e});
+cargaFondo().catch(()=>{});
+async function pdf(){
+  const L=PDFLib,f=await cargaFondo(),doc=await L.PDFDocument.create(),pg=doc.addPage([W,H]),c=doc.context;
+  const pal=L.PDFHexString.of([...f.p].map(x=>x.toString(16).padStart(2,'0')).join(''));
+  const ref=c.register(c.stream(f.d,{Type:'XObject',Subtype:'Image',Width:f.w,Height:f.h,BitsPerComponent:f.b,ColorSpace:['Indexed','DeviceRGB',f.p.length/3-1,pal],Filter:'FlateDecode',DecodeParms:{Predictor:15,Colors:1,BitsPerComponent:f.b,Columns:f.w}}));
+  const nm=pg.node.newXObject('Fondo',ref);
+  pg.pushOperators(L.pushGraphicsState(),L.concatTransformationMatrix(W,0,0,H,0,0),L.drawObject(nm),L.popGraphicsState());
+  const F=await doc.embedFont(L.StandardFonts.Helvetica);
+  for(const t of textos()){let z=t.z;while(z>5&&F.widthOfTextAtSize(t.s,z)>t.w)z-=.25;pg.drawText(t.s,{x:t.c?t.x-F.widthOfTextAtSize(t.s,z)/2:t.x,y:t.y,size:z,font:F,color:t.o?L.rgb(1,.439,.007):L.rgb(0,0,0)})}
+  const op=[L.pushGraphicsState(),L.setStrokingColor(L.rgb(.043,.122,.42)),L.setLineWidth(1.3),L.setLineCap(1),L.setLineJoin(1)];
+  for(const t of firma()){const k=curva(t);let a=k.a;op.push(L.moveTo(...a));for(const[q,b]of k.q){op.push(L.appendBezierCurve(a[0]+(q[0]-a[0])*2/3,a[1]+(q[1]-a[1])*2/3,b[0]+(q[0]-b[0])*2/3,b[1]+(q[1]-b[1])*2/3,...b));a=b}op.push(L.stroke())}
+  op.push(L.popGraphicsState());pg.pushOperators(...op);
+  doc.setTitle('FOR-AYF-004 Solicitud de Permisos y Feriados');doc.setAuthor(S.nombre.trim());
+  return new Blob([await doc.save()],{type:'application/pdf'});
+}
+const archivo=()=>['Solicitud_Permiso',S.nombre.normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/\s+/g,'_'),S.fini].filter(Boolean).join('_')+'.pdf';
+
+// --- Firma ---
+const pad=$('pad'),pc=pad.getContext('2d');let act=null;
+function dibujaPad(){
+  const r=pad.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;
+  pad.width=r.width*d;pad.height=r.height*d;pc.setTransform(d,0,0,d,0,0);pc.strokeStyle='#0b1f6b';pc.lineWidth=2.6;pc.lineCap=pc.lineJoin='round';
+  const xs=S.trazos.flat().map(p=>p[0]),m=Math.max(0,...xs),k=m>r.width?(r.width-10)/m:1;pc.scale(k,k);
+  for(const t of S.trazos){const c=curva(t);pc.beginPath();pc.moveTo(...c.a);for(const[a,b]of c.q)pc.quadraticCurveTo(...a,...b);pc.stroke()}
+}
+const pt=e=>{const r=pad.getBoundingClientRect();return[Math.round((e.clientX-r.left)*10)/10,Math.round((e.clientY-r.top)*10)/10]};
+pad.addEventListener('pointerdown',e=>{if(act||e.button)return;e.preventDefault();document.activeElement?.blur();try{pad.setPointerCapture(e.pointerId)}catch{}act={id:e.pointerId,t:[pt(e)]};S.trazos.push(act.t);dibujaPad()});
+pad.addEventListener('pointermove',e=>{if(!act||e.pointerId!=act.id)return;const l=e.getCoalescedEvents?.()||[];for(const x of l.length?l:[e]){const p=pt(x),u=act.t.at(-1);if(Math.hypot(p[0]-u[0],p[1]-u[1])>1.5)act.t.push(p)}dibujaPad()});
+for(const n of['pointerup','pointercancel'])pad.addEventListener(n,e=>{if(act&&e.pointerId==act.id){act=null;cambio()}});
+$('undo').onclick=()=>{S.trazos.pop();dibujaPad();cambio()};$('clear').onclick=()=>{S.trazos=[];dibujaPad();cambio()};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(dibujaPad,120)});
+
+// --- Estado ---
+function guarda(){try{S.rec?localStorage.setItem(KEY,JSON.stringify({nombre:S.nombre,rut:S.rut,trazos:S.trazos})):localStorage.removeItem(KEY)}catch{}}
+function recuerda(){try{const m=JSON.parse(localStorage.getItem(KEY));if(m)Object.assign(S,{nombre:m.nombre||'',rut:m.rut||'',trazos:m.trazos||[],rec:true})}catch{}}
+function alForm(){
+  for(const k of['nombre','rut','fsol','fini','ffin'])$(k).value=S[k];$('rec').checked=S.rec;$('ffin').min=S.fini;
+  for(const[k]of T){const t=S.t[k];$('on-'+k).checked=t.on;$('det-'+k).hidden=!t.on;$('d-'+k).value=t.d;$('j-'+k).value=t.j}
+  dibujaPad();cambio();
+}
+function aviso(s,bad){$('msg').textContent=s;$('msg').className=bad?'bad':''}
+function cambio(){$('total').textContent=uno(total());const e=pintaErrores();$('undo').disabled=$('clear').disabled=!S.trazos.length;if(!Object.keys(e).length||!revisado){$('igual').hidden=true;aviso('')}else if(revisado)lista(e);guarda();pinta();window.claude?.hot?.snapshot?.(()=>S)}
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',e=>{
+  const i=e.target.id;
+  if(i=='rut'){const v=e.target.value,fin=e.target.selectionStart==v.length;const f=fmtRut(v);if(fin||f.length!=v.length)e.target.value=f;S.rut=f}
+  else if(i=='rec')S.rec=e.target.checked;
+  else if(i in S){S[i]=e.target.value;if(i=='fini'){$('ffin').min=S.fini}if(i=='fini'||i=='ffin'){S.manual=false;sugerencia();$('d-legal').value=S.t.legal.d}}
+  else{const[p,k]=i.split('-');if(p=='on'){S.t[k].on=e.target.checked;$('det-'+k).hidden=!e.target.checked}
+    if(p=='j')S.t[k].j=e.target.value;if(p=='d'){S.t[k].d=e.target.value;if(k=='legal')S.manual=true}}
+  cambio();
+});
+$('rut').addEventListener('blur',()=>{$('rut').value=S.rut;pintaErrores()});
+
+// --- Salida ---
+let D=null;const enClaude=!!window.claude?.use;if(enClaude)window.claude.use('downloads').then(d=>D=d).catch(()=>{});
+const NOM={nombre:'nombre',rut:'RUT',fsol:'fecha de solicitud',fini:'primer día',ffin:'último día',total:'días solicitados',firma:'firma'};
+function lista(e){aviso('Revisa: '+Object.keys(e).map(k=>NOM[k]).join(', ')+'.',true);$('igual').hidden=false}
+function listo(){revisado=true;const e=pintaErrores();if(!Object.keys(e).length){$('igual').hidden=true;return true}
+  lista(e);return false}
+async function saca(modo){
+  for(const b of['dl','share','igual'])$(b).disabled=true;aviso('Generando PDF…');
+  try{
+    const b=await pdf(),n=archivo();
+    if(modo=='share'){await navigator.share({files:[new File([b],n,{type:'application/pdf'})],title:'Solicitud de permisos y feriados'});aviso('')}
+    else if(enClaude){D??=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(r,8000,null))]);if(!D)throw{code:'unavailable'};await D.save({filename:n,data:b});aviso('PDF listo: '+n)}
+    else{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);aviso('PDF listo: '+n)}
+  }catch(e){const c=e?.code||e?.name;
+    if(c=='AbortError'||c=='declined')aviso('Descarga cancelada.');
+    else if(enClaude&&['unavailable','host_unavailable','not_granted'].includes(c))aviso('Esta vista no permite descargar. Abre el enlace en el navegador con tu sesión iniciada.',true);
+    else aviso('No se pudo generar el PDF. Revisa tu conexión e inténtalo de nuevo.',true)}
+  for(const b of['dl','share','igual'])$(b).disabled=false;
+}
+$('dl').onclick=()=>listo()&&saca('dl');$('share').onclick=()=>listo()&&saca('share');$('igual').onclick=()=>saca('dl');
+$('nuevo').onclick=()=>{const v=S;S=nuevoS();if(v.rec)Object.assign(S,{nombre:v.nombre,rut:v.rut,trazos:v.trazos,rec:true});revisado=false;sugerencia();alForm();scrollTo({top:0})};
+try{if(!enClaude&&navigator.canShare?.({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}))$('share').hidden=false}catch{}
+
+const inicia=d=>{if(d?.t&&d.trazos)S=Object.assign(nuevoS(),d);else recuerda();sugerencia();alForm()};
+const hot=window.claude?.hot;hot?.ready?hot.ready(inicia):inicia();
+if(!enClaude&&'serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
